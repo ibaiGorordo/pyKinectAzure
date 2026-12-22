@@ -19,7 +19,7 @@ class Open3dVisualizer():
 	def update(self, points_3d, rgb_image=None):
 
 		# Add values to vectors
-		self.point_cloud.points = o3d.utility.Vector3dVector(points_3d)
+		self.point_cloud.points = o3d.utility.Vector3dVector(np.ascontiguousarray(points_3d, dtype=np.float64))
 		if rgb_image is not None:
 			colors = cv2.cvtColor(rgb_image, cv2.COLOR_BGRA2RGB).reshape(-1,3)/255
 			self.point_cloud.colors = o3d.utility.Vector3dVector(colors)
